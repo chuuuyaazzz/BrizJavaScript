@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JS Practice</title>
+
+<style>
+body {
+  font-family: Arial;
+}
+
+header, footer {
+  background-color: #eaeaea;
+  padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header id="pageHeader">
+<h2>My JavaScript Webpage</h2>
+</header>
+
+<section>
+
+<p>Buttons</p>
+
+<button onclick="highlightHeader()">Highlight header</button>
+<button onclick="highlightFooter()">Highlight footer</button>
+<button onclick="clearHighlight()">Clear highlight</button>
+
+<hr>
+
+<p>Click to show day</p>
+<button onclick="showDay()">Show day</button>
+
+<p id="dayOutput"></p>
+
+<hr>
+
+<p>Sum</p>
+
+<input type="number" id="num1">
+<input type="number" id="num2">
+
+<br><br>
+
+<button onclick="getSum()">Get sum</button>
+
+<p id="sumOutput"></p>
+
+</section>
+
+<footer id="pageFooter">
+footer
+</footer>
+
+<script>
+
+function highlightHeader() {
+  document.getElementById("pageHeader").style.backgroundColor = "green";
+}
+
+function highlightFooter() {
+  document.getElementById("pageFooter").style.backgroundColor = "pink";
+}
+
+function clearHighlight() {
+  document.getElementById("pageHeader").style.backgroundColor = "#eaeaea";
+  document.getElementById("pageFooter").style.backgroundColor = "#eaeaea";
+}
+
+function showDay() {
+  var d = new Date();
+  var day = d.getDay();
+
+  if (day == 0) {
+    document.getElementById("dayOutput").innerHTML = "Today is a Sunday!";
+  }
+  if (day == 1) {
+    document.getElementById("dayOutput").innerHTML = "Today is a Monday!";
+  }
+  if (day == 2) {
+    document.getElementById("dayOutput").innerHTML = "Today is a Tuesday!";
+  }
+  if (day == 3) {
+    document.getElementById("dayOutput").innerHTML = "Today is a Wednesday!";
+  }
+  if (day == 4) {
+    document.getElementById("dayOutput").innerHTML = "Today is a Thursday!";
+  }
+  if (day == 5) {
+    document.getElementById("dayOutput").innerHTML = "Today is a Friday!";
+  }
+  if (day == 6) {
+    document.getElementById("dayOutput").innerHTML = "Today is a Saturday!";
+  }
+}
+
+function getSum() {
+  var x = document.getElementById("num1").value;
+  var y = document.getElementById("num2").value;
+
+  var sum = Number(x) + Number(y);
+
+  document.getElementById("sumOutput").innerHTML =
+  "The sum of " + x + " and " + y + " is " + sum + ".";
+}
+
+</script>
+
+</body>
+</html>
